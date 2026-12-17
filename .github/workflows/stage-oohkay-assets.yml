@@ -1,0 +1,24 @@
+name: Stage Oohkay web assets
+on:
+  push:
+    branches: [site-assets-29e2256]
+    paths: [.github/workflows/stage-oohkay-assets.yml]
+permissions:
+  contents: write
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and import approved web media
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/media.zip"
+          curl -fsSL --retry 2 --max-time 60 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JFWOtxaoc9tcDS2ymONVzoKDNk/e354b0fd-30f7-4175-ba53-c2f310de13be.zip' -o "$archive"
+          echo "e5ddba1a01859525d5e9bfe6e9d099352e6bc90da2158db0ce2581065bd7d775  $archive" | sha256sum --check
+          unzip -q "$archive" 'assets/*' 'fx/*' 'sound-credits.json'
+          git add -- assets fx sound-credits.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage verified website media'
+          git push origin HEAD:refs/heads/site-assets-29e2256
