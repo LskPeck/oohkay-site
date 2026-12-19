@@ -3,7 +3,7 @@ const file=key=>key;
 const q = x=>document.querySelector(x), qa=x=>Array.from(document.querySelectorAll(x));
 const html=document.documentElement, motion=q('.motion'), mq=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=mq.matches;
-const demos=[[2,97,'Listen In'],[5,94,'Sounds'],[4,95,'Sticker Book'],[3,151,'The O’s']];
+const demos=[[2,97,'Help Now with Listen In'],[5,94,'Sounds'],[4,95,'Family Jar'],[3,151,'The O’s']];
 let demo=0, outfit=0;
 const looks=[[72,'Detectives'],[73,'Astronauts'],[74,'Superheroes'],[76,'Pirates'],[85,'Top hats'],[88,'Royalty'],[89,'Sunglasses'],[96,'Party hats']];
 q('.wardrobe').onclick=()=>{
