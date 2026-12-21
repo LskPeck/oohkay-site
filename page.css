@@ -1,0 +1,22 @@
+/* Shared look for the plain pages (privacy, support): same ink & coral as the holding page. */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700&display=swap");
+:root{--bg:#0E0E0E;--ink:#F2EEE6;--acc:#FF5A4E;--line:rgba(242,238,230,.16)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Outfit,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+header nav a{font-weight:600;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.brand{display:flex;align-items:center;gap:10px;font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.01em;text-decoration:none}
+.logo{border-radius:9px;display:block}
+.acc{color:var(--acc)}
+.kicker{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:24px 0 12px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0}
+h1{font-size:clamp(40px,8vw,68px);margin-bottom:14px}
+h2{font-size:30px;margin:40px 0 12px;color:var(--acc)}
+h3{font-size:19px;margin:24px 0 4px}
+.doc p,.doc li{opacity:.9}
+.doc ul,.doc ol{padding-left:22px}.doc li{margin:6px 0}
+.doc a{color:var(--acc)}
+.fine{font-size:14px;opacity:.65}
+footer{margin-top:56px;padding:30px 0 60px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
