@@ -4,7 +4,7 @@
 // Keying runs on the GPU (WebGL) at the full display size, so clips stay sharp on big stages at 60 fps. Where WebGL
 // isn't available it falls back to the CPU at a capped size (the original OOHSOME movDraw port).
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const AR = { 'pair-idle': 1.095, 'pair-tiptoe': 1.308, 'pair-think': 1.405, 'pair-trophy': .95, 'pair-ruling': 1.065, 'pair-shades': 1.164, 'pair-party': 1.276, 'pair-cheer': 1.09, 'pair-tophat': 1.136, 'pair-golden': 1.333, 'pair-crown': .882, 'pair-detective': 1.243, 'pair-capes': 1.521, 'pair-pirate': 1.387, 'pair-space': 1.139, 'pair-nametags': 1.459, who: 1.776, meet: 1.776, ask: 1, handover: 1, unwrap: 1, 'open-give': 1, banana: 1, floss: 1, sprinkler: 1, pie: 1, chair: 1, stare: 1, slowclap: 1, micdrop: 1, redcard: 1, shuffle: 1, rake: 1, shades: 1, mindblown: 1, magic: 1, tug: 1, bucket: 1, door: 1, lawnmower: 1, backaway: 1, 'dance-robot': 1, 'dance-backslide': 1, 'dance-disco': 1, 'dance-chicken': 1, 'dance-hype': 1, 'dance-heeltaps': 1, 'dance-wave': 1, 'dance-charleston': 1 };
+export const AR = { 'pair-idle': 1.095, 'pair-tiptoe': 1.308, 'pair-think': 1.405, 'pair-trophy': .95, 'pair-ruling': 1.065, 'pair-party': 1.276, 'pair-cheer': 1.09, 'pair-capes': 1.521, who: 1.776, meet: 1.776, ask: 1, handover: 1, unwrap: 1, 'open-give': 1, banana: 1, floss: 1, sprinkler: 1, pie: 1, chair: 1, stare: 1, slowclap: 1, micdrop: 1, redcard: 1, shuffle: 1, rake: 1, shades: 1, mindblown: 1, magic: 1, tug: 1, bucket: 1, door: 1, lawnmower: 1, backaway: 1 };
 
 // Samples the corners and top edge of a frame for the stage green.
 export function findKey(v) {
@@ -78,27 +78,28 @@ function cpuKeyer(c) {
   };
 }
 
-// One clip at a time may ask the rest to wait (morph.js): while a morph plays, clips made for the page underneath
-// show their still and start when it has gone, so the phone decodes one video, not four.
-let gate = Promise.resolve();
-export function quietUntil(promise) { gate = Promise.race([promise, new Promise(r => setTimeout(r, 3200))]); }
-
 // How much empty floor sits under the O's feet in a clip (a fraction of its height, measured 21 Dec 2026). A room (.scene)
 // moves the clip down by this much so the O's stand on its floor. The pair clips are trimmed to the soles (0); most
-// square clips (the squabbles, slapstick, dances) leave about a quarter.
-const GAP = { unwrap: .1, ask: .11, handover: .11, who: .14, 'morph-jar': .17, 'open-give': .19, meet: .21, 'morph-os': .46 };
+// square clips (the squabbles, slapstick) leave about a quarter.
+const GAP = { unwrap: .1, ask: .11, handover: .11, who: .14, 'open-give': .19, meet: .21 };
 export const FOOT = name => name.startsWith('pair-') ? 0 : GAP[name] ?? .23;
 
-export function movFig(name, { mode = 'loop', rest = 3500, cls = '', onEnd = null, onStart = null, now = false } = {}) {   // onStart(video): the clip's first frame is moving (the dance music starts with it)
+// Reduce Motion stills cut from the clip at the moment that tells it (tools/pair_still.py), where frame 0 (the still
+// every clip shows before it moves) is only the plain standing pose: the cheer with their arms up, the red card up.
+const STILL = new Set(['pair-cheer', 'pair-ruling']);
+// at: start this many seconds into the clip. onLive: once, when the clip's first moving frame is on the screen.
+export function movFig(name, { mode = 'loop', rest = 3500, cls = '', onEnd = null, onStart = null, at = 0, onLive = null } = {}) {   // onStart(video): the clip's first frame is moving
   const span = document.createElement('span');
   span.className = `mov ${cls}`; span.style.setProperty('--ar', AR[name] || 1); span.style.setProperty('--foot', FOOT(name)); span.setAttribute('aria-hidden', 'true');
-  span.innerHTML = `<img src="img/mov/${name}.webp" alt="" decoding="async"><canvas></canvas>`;
+  span.innerHTML = `<img src="img/mov/${RM() && STILL.has(name) ? 'still/' : ''}${name}.webp" alt="" decoding="async"><canvas></canvas>`;
   if (RM()) return span;
   const v = document.createElement('video');
-  v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = `img/mov/${name}.mp4`;
-  if (mode === 'loop' && !rest) v.loop = true;   // seamless loops (the pair clips, pair.js)
+  v.muted = v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = `img/mov/${name}.mp4${at ? `#t=${at}` : ''}`;
+  if (mode === 'loop' && !rest) v.loop = true;
+  // a server that can't seek ignores #t=: start there by hand once the clip can be sought (no change if it already is)
+  if (at) v.addEventListener('loadedmetadata', () => { try { if (v.currentTime < at - .05 && v.seekable.length && v.seekable.end(0) > at) v.currentTime = at; } catch {} }, { once: true });   // seamless loops (the pair clips, pair.js)
   const c = span.querySelector('canvas');
-  let draw = null, key = null, raf = 0, last = -1, trust = 0;   // trust: real frames in a row since the clip started or jumped
+  let draw = null, key = null, raf = 0, last = -1, trust = 0, lived = false;   // trust: real frames in a row since the clip started or jumped
   const frame = () => {
     raf = 0;
     if (!span.isConnected) {   // gone from the page: free the video and the GL context (iOS allows only a few at once)
@@ -113,7 +114,7 @@ export function movFig(name, { mode = 'loop', rest = 3500, cls = '', onEnd = nul
         if (!draw) draw = glKeyer(c) || cpuKeyer(c);
         const bw = span.clientWidth || 200;
         const w = Math.min(v.videoWidth, Math.round(bw * Math.min(3, devicePixelRatio || 1))), h = Math.round(w * v.videoHeight / v.videoWidth);
-        if (draw(v, key, w, h, trust < 8)) { trust++; span.classList.add('live'); }
+        if (draw(v, key, w, h, trust < 8)) { trust++; span.classList.add('live'); if (!lived) { lived = true; onLive?.(v); } }
         else { trust = 0; key = null; span.classList.remove('live'); }   // not a real frame yet: the still stays
       } catch { return; }   // a frame we may not read: the still stays
     }
@@ -129,8 +130,7 @@ export function movFig(name, { mode = 'loop', rest = 3500, cls = '', onEnd = nul
   });
   span.replay = () => { v.currentTime = 0; v.play().catch(() => {}); };
   const start = () => { v.play().catch(() => { document.addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true }); }); };
-  // only the looping stage clips wait for a morph; a clip somebody tapped for (a dance, a replay) starts at once
-  queueMicrotask(() => (now || mode !== 'loop' ? start() : gate.then(start)));
+  queueMicrotask(start);
   return span;
 }
 
