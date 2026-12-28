@@ -3,8 +3,8 @@ const file=key=>key;
 const q = x=>document.querySelector(x), qa=x=>Array.from(document.querySelectorAll(x));
 const html=document.documentElement, motion=q('.motion'), mq=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=mq.matches;
-// The three Solve it steps and the phone beside them: the home page, an answer, then three more ideas.
-const demos=[['home',97,"the home page: What's the squabble? and Listen In"],['answer',94,'three ways out for “Mine!”'],['more',95,'three more ideas']];
+// The three Solve it steps and the phone beside them, from version 1.0: the home page, the case file, then six ways out.
+const demos=[['home',97,'the home page with the big Listen In button'],['case',94,'a case file and what the squabble is really about'],['ways',95,'six ways out']];
 let demo=0;
 const shortList=[['The Controller Truce',43],['Blanket Tug of War',41],['The Last Pancake',42]];
 const sounds=[[35,"boing","Boing!"],[56,"sad_trombone","Sad trombone"],[58,"bonk","Bonk!"],[97,"ref_whistle","Ref whistle"],[27,"clown_horn","Clown horn"],[10,"drumroll","Drumroll"],[34,"airhorn","Air horn"],[51,"tiny_violin","Tiny violin"],[49,"buzzer","Buzzer"],[50,"slip","Banana slip"],[53,"record_scratch","Record scratch"],[6,"rimshot","Ba dum tss"],[90,"quack","Quack"],[11,"meow","Meow"],[24,"owl","Night owl"],[2,"chicken","Chicken"],[82,"mosquito","Mozzie"],[31,"cuckoo","Cuckoo"],[13,"zap","Zap!"],[1,"ding","Ding!"],[55,"kaboom","Kaboom!"],[21,"laser","Lasers"],[0,"kaching","Ka-ching"],[8,"squeaky_toy","Squeaky toy"],[39,"cough","Ahem!"],[46,"wow","Wow!"],[4,"evil_laugh","Evil laugh"],[38,"gasp","Big gasp"],[59,"crickets","Crickets"],[86,"snore","Snore"],[9,"tada","Ta-da!"],[47,"applause","Applause"],[98,"gong","Gong"],[14,"fireworks","Fireworks"],[44,"kids_yay","Hooray!"],[99,"level_up","Level up"]];
@@ -38,7 +38,7 @@ q('.more').onclick=()=>expandSounds(q('#allSounds').hidden);
 q('#surprise').onclick=()=>{let n=q('#allSounds').hidden?6:sounds.length;let i=Math.floor(Math.random()*n);if(i===selected)i=(i+1)%n;playFX(i)};
 function refreshDemo(){
  q('.demoPair').alt='';
- const [n,p,title]=demos[demo];let im=q('.phone img');im.src=file('assets/scr-'+n+'.webp');im.alt='Oohkay app showing '+title;
+ const [n,p,title]=demos[demo];let im=q('.phone img');im.src=file('assets/v1-'+n+'.webp');im.alt='Oohkay app showing '+title;
  qa('.tools img').forEach(t=>{t.dataset.anim=t.dataset.anim||t.getAttribute('src');const want=paused?t.dataset.still:t.dataset.anim;if(t.getAttribute('src')!==want)t.src=want});
  q('.demoPair').src=file('assets/'+(paused?'pair':'gag')+p+'.webp');
  if(!paused)im.animate([{opacity:.6,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:230});
