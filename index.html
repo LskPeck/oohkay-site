@@ -1,20 +1,23 @@
 <!doctype html>
-<html lang="en-AU">
+<!-- data-update: "next" while version 1.0 is the newest in the App Store. The day the update with the games ships, change
+     it to "live": the "Next update" badges turn to "New", and every .now line swaps for its .then line. Update the
+     description lines below at the same time. -->
+<html lang="en-AU" data-update="next">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf3e4"><link rel="canonical" href="https://oohkay.app/">
 <meta property="og:title" content="Oohkay • Calm Down Everybody">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oohkay.app/">
-<meta property="og:description" content="The sibling squabble solver. Oohkay listens in, takes a guess at what the fight is really about and gives six ways out. Free, with no ads and nothing to buy.">
+<meta property="og:description" content="The sibling squabble solver. Oohkay listens in, takes a guess at what the fight is really about and gives six ways out. New games, 100 meme sounds and AI answers are coming in the next update.">
 <meta property="og:image" content="https://oohkay.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" as="font" href="assets/anton.woff2" type="font/woff2" crossorigin>
 <link rel="preload" as="font" href="assets/outfit.woff2" type="font/woff2" crossorigin>
-<title>Oohkay • Calm Down Everybody</title><meta name="description" content="The sibling squabble solver. Oohkay listens in, takes a guess at what the fight is really about and gives six ways out. Then 133 silly sounds get everyone laughing. Free, with no ads, no account and nothing to buy. Coming soon to iPhone.">
+<title>Oohkay • Calm Down Everybody</title><meta name="description" content="The sibling squabble solver. Oohkay listens in, takes a guess at what the fight is really about and gives six ways out. Then 133 silly sounds get everyone laughing. Free, with no ads and no account. New games, 100 meme sounds and AI answers are coming in the next update.">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
@@ -28,7 +31,7 @@
 <symbol id="spark" viewBox="0 0 24 24"><path d="M12 1.5l2.3 6.9 7.2 1.6-5.7 4.6.9 7.4L12 18.2 7.3 22l.9-7.4L2.5 10l7.2-1.6z"/></symbol>
 </defs></svg>
 <header class="wrap"><a class="logo" href="#top" aria-label="Oohkay home"><span>OO</span>HKAY</a>
-<nav id="nav"><a href="#how">Solve it</a><a href="#calm">Calm it</a><a href="#jar">Truce jar</a><a href="#sounds">Sounds</a><a href="#parents">For parents</a></nav>
+<nav id="nav"><a href="#how">Solve it</a><a href="#calm">Calm it</a><a href="#sounds">Sounds</a><a href="#jar">Truce jar</a><a href="#games">Games</a><a href="#parents">For parents</a></nav>
 <div class="actions"><button class="motion circle" aria-label="Pause animations" title="Pause animations"><svg><use href="#pause"/></svg></button>
 <button class="btn notify"><svg><use href="#bell"/></svg>Notify me</button><button class="menu circle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" d="M2 7h20M2 12h20M2 17h20"/></svg></button></div></header>
 <main id="top">
@@ -36,9 +39,10 @@
 <div class="intro">
 <div class="soon"><svg><use href="#apple"/></svg>Coming soon to iPhone</div>
 <h1><span>Calm down,</span><span>Everybody.</span></h1>
-<p>The sibling squabble solver. Oohkay listens in, takes a guess at what the fight is <i>really</i> about, and gives you six ways out. Then 133 silly sounds get everyone laughing.</p>
-<div class="heroActions"><a href="#how" class="btn red"><svg><use href="#play"/></svg>See how it works</a><button class="plain watch" data-short="0">Watch the O’s</button></div>
-<ul class="chips"><li><svg><use href="#tick"/></svg>Nothing to buy</li><li>No ads</li><li>No social media</li><li>No account</li></ul>
+<p>The sibling squabble solver. Oohkay listens in, <span class="now">takes a guess at what the fight is <i>really</i> about, and gives you six ways out. Then 133 silly sounds get everyone laughing.</span><span class="then">uses AI to work out what the fight is <i>really</i> about, and gives you three ways out. Then it’s a safe, silly place to cool off.</span></p>
+<div class="heroActions"><a href="#how" class="btn red"><svg><use href="#play"/></svg>See how it works</a><a class="plain" href="#games">See the games</a></div>
+<a class="ticket" href="#games"><b class="nu">Next update</b><span>New games. 100 meme sounds. AI answers.</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<ul class="chips"><li><svg><use href="#tick"/></svg><span class="now">Nothing to buy</span><span class="then">Free to download</span></li><li>No ads</li><li>No social media</li><li>No account</li></ul>
 </div>
 <div class="scene">
 <div class="sky"><div class="sun"></div></div>
@@ -66,7 +70,7 @@
 <li><a href="#how"><b>1</b><span>Solve the squabble</span></a></li>
 <li><a href="#calm"><b>2</b><span>Calm everyone down</span></a></li>
 <li><a href="#jar"><b>3</b><span>Fill the truce jar</span></a></li>
-<li><a href="#sounds"><b>4</b><span>Get them laughing</span></a></li>
+<li><a href="#games"><b>4</b><span>Play somewhere safe</span></a></li>
 </ol></section>
 
 <section id="how">
@@ -75,15 +79,27 @@
 <div class="kicker"><b class="num">1</b>Solve the squabble</div>
 <h2>Squabble on?<br><em>Sorted.</em></h2>
 <div class="steps">
-<button aria-expanded="true" data-page="0"><b>Listen in for 12 seconds</b><span>Tap Listen In and point the phone at the ruckus. No time? Just tap what it’s about: Mine!, Not fair!, Screen time standoff, Car seat war and more.</span></button>
-<button aria-expanded="false" data-page="1"><b>The O’s take the case</b><span>It’s never <i>really</i> about the remote. The O’s act out the squabble, the family gets to be the ref, and the case file takes a guess at what’s behind it.</span></button>
-<button aria-expanded="false" data-page="2"><b>Six ways out</b><span>A fair fix, a quick reset, a team-up, a laugh and more. Something to say, something to play, something to do. You only need one to work.</span></button>
+<button aria-expanded="true" data-page="0"><b><span class="now">Listen in for 12 seconds</span><span class="then">Listen in for 12 seconds</span></b><span><span class="now">Tap Listen In and point the phone at the ruckus. No time? Just tap what it’s about: Mine!, Not fair!, Screen time standoff, Car seat war and more.</span><span class="then">Tap Listen In and point the phone at the ruckus. No time? Just tap what it’s about: Mine!, Not fair!, Screen time, Car seat war and more.</span></span></button>
+<button aria-expanded="false" data-page="1"><b><span class="now">The O’s take the case</span><span class="then">Three ways out</span></b><span><span class="now">It’s never <i>really</i> about the remote. The O’s act out the squabble, the family gets to be the ref, and the case file takes a guess at what’s behind it.</span><span class="then">It’s never <i>really</i> about the remote. The O’s take a guess at what’s behind it, then hand you a real fix, something funny and a quick reset.</span></span></button>
+<button aria-expanded="false" data-page="2"><b><span class="now">Six ways out</span><span class="then">Tap That worked</span></b><span><span class="now">A fair fix, a quick reset, a team-up, a laugh and more. Something to say, something to play, something to do. You only need one to work.</span><span class="then">A marble drops in the truce jar. None of them landing? Tap for three more ideas.</span></span></button>
 </div>
-<div class="first"><svg><use href="#spark"/></svg><p><b>No mic? No problem.</b> Tap what it’s about and you get six ideas straight away, for the squabble that happens five times before breakfast.</p></div>
+<div class="first"><svg><use href="#spark"/></svg><p><b>No mic? No problem.</b> Tap what it’s about and you get <span class="now">six</span><span class="then">three</span> ideas straight away, for the squabble that happens five times before breakfast.</p></div>
 </div>
 <div class="demo"><div class="round"></div><div class="phone"><img loading="lazy" alt="Oohkay’s home page with the big Listen In button" src="assets/v1-home.webp"></div><img loading="lazy" class="demoPair" src="assets/gag97.webp" alt=""></div>
 </div>
-<p class="wrap small trustline">Listen In turns speech into text on the iPhone itself. If it can’t, it goes by volume alone. Nothing is saved or sent anywhere. <a href="/privacy/">How it works</a></p>
+<div class="wrap" id="ai"><article class="aiCard">
+<div class="aiText">
+<span class="nu">Next update</span>
+<h3>Three ways out, written for <em>this</em> squabble.</h3>
+<p>Switch on AI answers and Oohkay writes something new for the fight you’re actually having. A real fix. Something funny to say. A quick reset. None of it landing? Tap for three more.</p>
+<ul>
+<li><svg><use href="#tick"/></svg><span><b>Off unless you switch it on.</b> Without it, the O’s own joke book still has an answer.</span></li>
+<li><svg><use href="#tick"/></svg><span><b>Only the words are sent.</b> Never a recording, and names turn into “Kid A” and “Kid B” first.</span></li>
+</ul>
+</div>
+<figure><div class="phone"><img loading="lazy" width="750" height="1624" src="assets/n-ways.webp" alt="Oohkay’s answer to Mine!: a thirty-second ticket booth, a line about the toy needing a passport, and a knee drumming orchestra"></div><figcaption>A real answer from the test version</figcaption></figure>
+</article></div>
+<p class="wrap small trustline">Listen In turns speech into text on the iPhone itself. If it can’t, it goes by volume alone. <span class="now">Nothing is saved or sent anywhere.</span><span class="then">Nothing is recorded.</span> <a href="/privacy/">How it works</a></p>
 </section>
 
 <section id="calm"><div class="wrap calm">
@@ -93,48 +109,58 @@
 <p>Silly ways to bring the volume down, all inside one app. No ads, no feeds, nothing to wander off to.</p>
 </div>
 <div class="tools">
-<article><img loading="lazy" src="assets/tool-watch.webp" data-still="assets/tool-watch-still.webp" alt="The two O’s turning into an hourglass"><h3>Peace watch</h3><p>Start it, and the calm has to hold. Make it to the end and everyone earns a sticker.</p></article>
+<article><img loading="lazy" src="assets/tool-breathe.webp" data-still="assets/tool-breathe-still.webp" alt="The two O’s turning into a pump and a balloon"><span class="nu">Next update</span><h3>Breathe with the O’s</h3><p>Three slow breaths. In, and the room gets sucked in. Out, and it all goes back. The last breath? Chaos.</p></article>
+<article><img loading="lazy" src="assets/tool-coin.webp" data-still="assets/tool-coin-still.webp" alt="An O turning into a thumb flicking a coin"><span class="nu">Next update</span><h3>Coin flip</h3><p>Can’t decide? Flick it. Whoever’s O lands on top gets it. Done, no debate.</p></article>
+<article><img loading="lazy" src="assets/tool-turn.webp" data-still="assets/tool-turn-still.webp" alt="The two O’s turning into a seesaw"><h3><span class="now">Whose go?</span><span class="then">Whose turn</span></h3><p><span class="now">Front seat, the remote, first in the bath. The O’s pick who goes first, and remember who went first last time.</span><span class="then">Front seat, the remote, first in the bath. A turn list kept on the phone, so nobody can say “I always miss out”.</span></p></article>
 <article><img loading="lazy" src="assets/gag94.webp" data-still="assets/pair94.webp" alt="The black O holding up a red card at his brother"><h3>Coach the O’s</h3><p>The O’s squabble so the kids don’t have to. Two coaches pick what each O says, then the fix.</p></article>
-<article><img loading="lazy" src="assets/tool-turn.webp" data-still="assets/tool-turn-still.webp" alt="The two O’s turning into a seesaw"><h3>Whose go?</h3><p>Front seat, the remote, first in the bath. The O’s pick who goes first, and remember who went first last time.</p></article>
-<article><img loading="lazy" src="assets/tool-say.webp" data-still="assets/tool-say-still.webp" alt="The black O talking into a microphone"><h3>Make an O say it</h3><p>Type a line and an O says it out loud. “Shoes on” has never sounded so dramatic.</p></article>
+<article class="now"><img loading="lazy" src="assets/tool-watch.webp" data-still="assets/tool-watch-still.webp" alt="The two O’s turning into an hourglass"><h3>Peace watch</h3><p>Start it, and the calm has to hold. Make it to the end and everyone earns a sticker.</p></article>
+<article><img loading="lazy" src="assets/tool-say.webp" data-still="assets/tool-say-still.webp" alt="The black O talking into a microphone"><h3>Make an O say it</h3><p><span class="now">Type a line and an O says it out loud. “Shoes on” has never sounded so dramatic.</span><span class="then">Tap a line and an O says it out loud. “Shoes on” has never sounded so dramatic.</span></p></article>
 </div>
 </div></section>
 
 
+<section id="sounds">
+<div class="wrap board">
+<div class="boardTitle"><div class="kicker">Get them laughing</div><h2>Soundboard<span>.</span></h2><p><span class="now">Tap away. Version one has 133 sounds, all free. The next update adds 100 meme sounds.</span><span class="then">Tap away. The app has 233 sounds, all free, and you can remix every one.</span></p></div>
+<div class="tabs" role="tablist" aria-label="Which sounds"><button role="tab" id="tabMeme" aria-selected="true" aria-controls="memes">Memes <span class="nu">Next update</span></button><button role="tab" id="tabClassic" aria-selected="false" aria-controls="classics" tabindex="-1">The classics</button></div>
+<div class="soundTools"><button id="surprise" class="shuffle"><svg><use href="#dice"/></svg>Surprise me</button></div>
+<div id="memes" role="tabpanel" aria-labelledby="tabMeme"></div>
+<div id="classics" role="tabpanel" aria-labelledby="tabClassic" hidden><div class="pads"></div><div id="allSounds" hidden></div><button class="plain more" aria-expanded="false" aria-controls="allSounds">More sounds</button></div>
+<span class="access" role="status" id="soundStatus"></span>
+</div></section>
+
 <section id="jar"><div class="wrap details jarRow">
-<div class="demo"><div class="round coral"></div><div class="phone"><img loading="lazy" alt="Oohkay’s sticker book, with three marbles in the truce jar" src="assets/v1-jar.webp"></div><img loading="lazy" class="demoPair left" src="assets/pair95.webp" alt=""></div>
+<div class="demo"><div class="round coral"></div><div class="phone"><img class="now" loading="lazy" alt="Oohkay’s sticker book, with three marbles in the truce jar" src="assets/v1-jar.webp"><img class="then" loading="lazy" alt="Oohkay’s truce jar: three marbles of five, filling it for movie night" src="assets/n-jar.webp"></div><img loading="lazy" class="demoPair left" src="assets/pair95.webp" alt=""></div>
 <div class="learn">
 <div class="kicker"><b class="num">3</b>Fill the truce jar</div>
 <h2>Make peace.<br><em>Fill the jar.</em></h2>
 <ol class="jarSteps">
-<li><b>Calm that holds gets an award.</b> There’s a little ceremony, and a sticker for everyone.</li>
-<li><b>Every peace earns a marble.</b> It’s a team prize, whoever earned it. Five marbles fill the jar.</li>
-<li><b>Full jar? The O’s get a new look.</b> Party hats, crowns, capes and more to unlock together.</li>
+<li><b><span class="now">Calm that holds gets an award.</span><span class="then">Pick the treat first.</span></b> <span class="now">There’s a little ceremony, and a sticker for everyone.</span><span class="then">Movie night, pick dinner, a park trip. Everyone knows what they’re working for.</span></li>
+<li><b><span class="now">Every peace earns a marble.</span><span class="then">Every truce earns a marble.</span></b> <span class="now">It’s a team prize, whoever earned it. Five marbles fill the jar.</span><span class="then">It’s a team jar, whoever earned it. Five marbles fill it.</span></li>
+<li><b><span class="now">Full jar? The O’s get a new look.</span><span class="then">Full jar? Have the treat.</span></b> <span class="now">Party hats, crowns, capes and more to unlock together.</span><span class="then">Everyone gets a bonus sticker too. The jar stays full until you say you’ve had it.</span></li>
 </ol>
+<article class="treat now"><img loading="lazy" width="750" height="582" src="assets/n-treat.webp" alt="The two O’s in a kitchen, either side of a jar with three marbles in it"><div><span class="nu">Next update</span><h3>Pick the treat first.</h3><p>Movie night, pick dinner, a park trip or your own idea. Five truces and it’s on.</p></div></article>
 <a class="oohsome" href="https://www.oohsome.app/"><img loading="lazy" src="assets/oohsome-icon.webp" alt=""><span><small>Gifts with our sister app</small><b>OOHSOME</b></span><i>A good run of truces? Find a real present on OOHSOME, the gift finder from the same family.</i></a>
 </div>
 </div></section>
 
-<section id="sounds">
-<div class="wrap board">
-<div class="boardTitle"><div class="kicker"><b class="num">4</b>Get them laughing</div><h2>Soundboard<span>.</span></h2><p>Try a few here. The app has 133, all free, and you can remix every one.</p></div>
-<div class="pads"></div>
-<div class="soundTools"><button id="surprise" class="shuffle"><svg><use href="#dice"/></svg>Surprise me</button><button class="plain more" aria-expanded="false" aria-controls="allSounds">More sounds</button></div>
-<div id="allSounds" hidden></div><span class="access" role="status" id="soundStatus"></span>
-</div></section>
-
 <section id="games"><div class="wrap gamesWrap">
 <div class="gamesHead">
-<div class="kicker">Coming in an update</div>
-<h2>Games are<br><em>on the way.</em></h2>
-<p>These aren’t in the first version. We’re making four games starring the O’s, plus AI answers written for the squabble you’re having. Both are planned for an update.</p>
+<div class="kicker"><b class="num">4</b>Play somewhere safe <span class="nu">Next update</span></div>
+<h2>Serious games.<br><em>Zero ads.</em></h2>
+<p>Peace declared? Hand it over. Every game stars the O’s, made by us and built into the app. No strangers, no pop-ups, nowhere to wander off to. These clips are early footage, and the games keep getting better.</p>
 </div>
 <div class="gameGrid">
-<article><img loading="lazy" src="assets/game-run.webp" alt="Ruckus Run: the O’s in headphones on a street"><h3>Ruckus Run</h3><p>Tap to jump the chaos on the beat.</p></article>
-<article><img loading="lazy" src="assets/game-calm.webp" alt="Calm Zone: the O’s looping a coloured line between floors"><h3>Calm Zone</h3><p>Loop the room to make it yours.</p></article>
-<article><img loading="lazy" src="assets/game-go.webp" alt="Ooh, Go!: the O’s on the rooftops at dusk"><h3>Ooh, Go!</h3><p>Run, vault and slide across the rooftops.</p></article>
-<article><img loading="lazy" src="assets/game-shoot.webp" alt="Ooh, Shoot!: rock, paper and scissors on a picnic table"><h3>Ooh, Shoot!</h3><p>Rock, paper, scissors for two. One thumb at each end.</p></article>
+<article class="game big"><div class="media"><video muted loop playsinline preload="none" poster="assets/v-gulp.webp" data-src="assets/v-gulp.mp4" aria-label="Ooh, Gulp!: a hole swallowing houses, trees and cars in a little town"></video><span class="tag">Eat everything</span></div><div class="cap"><h3>Ooh, Gulp!</h3><p>You are the hole. Start with socks on the laundry floor. Finish with the whole city.</p></div></article>
+<article class="game "><div class="media"><video muted loop playsinline preload="none" poster="assets/v-flop.webp" data-src="assets/v-flop.mp4" aria-label="Ooh, Flop!: a crash-test O tumbling down a big white staircase"></video><span class="tag">Crash lab</span></div><div class="cap"><h3>Ooh, Flop!</h3><p>Two very bendy brothers. Throw it, smash it, put it back.</p></div></article>
+<article class="game "><div class="media"><video muted loop playsinline preload="none" poster="assets/v-go.webp" data-src="assets/v-go.mp4" aria-label="Ooh, Go!: the cream O sliding across rooftops at sunset"></video><span class="tag">Rooftop run</span></div><div class="cap"><h3>Ooh, Go!</h3><p>Run, vault and slide across the rooftops.</p></div></article>
+<article class="game "><div class="media"><video muted loop playsinline preload="none" poster="assets/v-calm.webp" data-src="assets/v-calm.mp4" aria-label="Calm Zone: the black O looping a line to claim the floor from a rival"></video><span class="tag">Claim the floor</span></div><div class="cap"><h3>Calm Zone</h3><p>Loop the room to make it yours. Watch out for Uncle Ned.</p></div></article>
+<article class="game "><div class="media"><video muted loop playsinline preload="none" poster="assets/v-ruckus.webp" data-src="assets/v-ruckus.mp4" aria-label="Ruckus Run: the O’s in helmets jumping a rubber duck at the skate park"></video><span class="tag">On the beat</span></div><div class="cap"><h3>Ruckus Run</h3><p>Tap to jump the chaos on the beat.</p></div></article>
+<article class="game "><div class="media"><video muted loop playsinline preload="none" poster="assets/v-shoot.webp" data-src="assets/v-shoot.mp4" aria-label="Ooh, Shoot!: a rock smashing scissors on a picnic table"></video><span class="tag">2 players</span></div><div class="cap"><h3>Ooh, Shoot!</h3><p>Rock, paper, scissors. One thumb at each end of the phone.</p></div></article>
+<article class="game workshop"><div class="media"><img loading="lazy" width="640" height="734" src="assets/g-next.webp" alt="The O’s in front of a crumbling tower, one with a sledgehammer, one in a hi-vis vest"><span class="tag dark">In the workshop</span></div><div class="cap"><h3>Next one up</h3><p>Hard hats on. Something big is coming down.</p></div></article>
+<article class="game locker"><img loading="lazy" width="631" height="207" src="assets/locker.webp" alt="Five O’s in a skate helmet, headphones, a sweatband and a shoulder bag"><div class="cap"><h3>The locker</h3><p>Outfits, colours, trails and floors. All earned by playing.</p></div></article>
 </div>
+<p class="small gamesNote"><b>What’s free?</b> The first level of every game, and Ooh, Shoot! all the way through. One optional unlock opens the rest.</p>
 </div></section>
 
 <section id="parents"><div class="wrap parents">
@@ -146,10 +172,10 @@
 <ul class="safe">
 <li><svg><use href="#tick"/></svg><b>No ads.</b><span>Nothing pops up, nothing to tap by accident.</span></li>
 <li><svg><use href="#tick"/></svg><b>No social media.</b><span>No feeds, no chat, no followers. Nobody can message your kids.</span></li>
-<li><svg><use href="#tick"/></svg><b>Nothing to buy.</b><span>The first version is free, with no purchases and no subscriptions.</span></li>
+<li><svg><use href="#tick"/></svg><b><span class="now">Nothing to buy.</span><span class="then">Purchases through Apple.</span></b><span><span class="now">The first version is free, with no purchases and no subscriptions.</span><span class="then">With Family Sharing, Ask to Buy sends any request to you.</span></span></li>
 <li><svg><use href="#tick"/></svg><b>No account.</b><span>No sign-up, no email, no profile. Just open it.</span></li>
 <li><svg><use href="#tick"/></svg><b>Never records a squabble.</b><span>Listen In hears for 12 seconds when you tap it, and saves nothing.</span></li>
-<li><svg><use href="#tick"/></svg><b>Stays on the iPhone.</b><span>Speech turns into text on the phone itself. Nothing is sent anywhere.</span></li>
+<li><svg><use href="#tick"/></svg><b><span class="now">Stays on the iPhone.</span><span class="then">AI only if you want it.</span></b><span><span class="now">Speech turns into text on the phone itself. Nothing is sent anywhere.</span><span class="then">Off unless you switch it on. Only the words go, with names swapped out first.</span></span></li>
 </ul>
 </div></section>
 
@@ -162,10 +188,10 @@
 <button data-short="1"><span><img loading="lazy" src="assets/p41.jpg" alt=""><i><svg><use href="#play"/></svg></i></span>Blanket Tug of War</button>
 <button data-short="2"><span><img loading="lazy" src="assets/p42.jpg" alt=""><i><svg><use href="#play"/></svg></i></span>The Last Pancake</button>
 </div></div></section>
-<section id="launch"><div class="wrap finish"><img src="assets/pair74.webp" alt=""><div><h2>Ready for the next squabble?</h2><p>Coming soon to iPhone. Free, with no ads, no account and nothing to buy.</p></div><button class="btn notify"><svg><use href="#bell"/></svg>Notify me</button></div></section>
+<section id="launch"><div class="wrap finish"><img src="assets/pair74.webp" alt=""><div><h2>Ready for the next squabble?</h2><p>Coming soon to iPhone. Free<span class="now">, with no ads, no account and nothing to buy.</span><span class="then"> to download, with no ads and no account.</span></p></div><button class="btn notify"><svg><use href="#bell"/></svg>Notify me</button></div></section>
 </main>
 <footer><div class="wrap base"><a class="logo" href="#top" aria-label="Home"><span>OO</span>HKAY</a><div>From the makers of <a href="https://www.oohsome.app/">OOHSOME</a></div><div class="links"><a href="mailto:info@oohkay.app">Contact</a><a href="/privacy/">Privacy</a><a href="/support/">Support</a></div></div></footer>
 <div class="runner" id="black" aria-hidden="true"></div><div class="runner" id="cream" aria-hidden="true"></div>
 <dialog id="player" aria-labelledby="filmName"><div class="filmHead"><b id="filmName"></b><button class="circle close" aria-label="Close cartoon"><svg><use href="#cross"/></svg></button></div><video controls playsinline preload="none"></video><button id="nextFilm">Play next cartoon</button></dialog>
 <dialog id="alert" aria-labelledby="alertTitle"><button class="circle close" aria-label="Close launch details"><svg><use href="#cross"/></svg></button><img src="assets/pair96.webp" alt=""><h2 id="alertTitle">First to know<span>.</span></h2><p>Send us a quick email and we’ll write back when Oohkay lands on the App Store.</p><a class="btn red" href="mailto:info@oohkay.app?subject=Tell%20me%20when%20Oohkay%20is%20out&amp;body=Please%20let%20me%20know%20when%20Oohkay%20launches%20on%20iPhone.">Open my email</a><small>Or write to <a href="mailto:info@oohkay.app">info@oohkay.app</a></small></dialog>
-<script src="app.js?v=10"></script></body></html>
+<script src="app.js?v=11"></script></body></html>

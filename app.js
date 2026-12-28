@@ -3,9 +3,15 @@ const file=key=>key;
 const q = x=>document.querySelector(x), qa=x=>Array.from(document.querySelectorAll(x));
 const html=document.documentElement, motion=q('.motion'), mq=matchMedia('(prefers-reduced-motion: reduce)');
 let paused=mq.matches;
+// The update with the games: "next" until it ships, then "live" (see the top of index.html).
+const live=html.dataset.update==='live';
+if(live)qa('.nu').forEach(b=>b.textContent='New');
 // The three Solve it steps and the phone beside them, from version 1.0: the home page, the case file, then six ways out.
-const demos=[['home',97,'the home page with the big Listen In button'],['case',94,'a case file and what the squabble is really about'],['ways',95,'six ways out']];
+const demos=live?[['n-home',97,'What’s the squabble? and the Listen In button'],['n-ways',94,'three ways out'],['n-jar',95,'the truce jar']]
+ :[['v1-home',97,'the home page with the big Listen In button'],['v1-case',94,'a case file and what the squabble is really about'],['v1-ways',95,'six ways out']];
 let demo=0;
+// The app's own meme sounds: [file, name, the line].
+const memes=[['oohkay_kay_kay','Oohkay, kay, kay','Ooh-KAY! Kay! Kay! Kay!'],['breathing_at_me','Breathing at me','He’s breathing at me!'],['i_am_a_potato','I am a potato','I am… a potato.'],['my_spot','My spot','That. Is. My. Spot.'],['snack_snack_snack','Snack, snack, snack','Who’s got the SNACKS?'],['womp_womp','Womp womp','Womp womp.'],['im_telling','I’m telling','Ooooh, I’m telling!'],['naaaah','NAAAAH','NAAAAAAAAAH!'],['final_boss_nan','Final boss: Nan','Final boss… Nan.'],['who_finished_the_milk','Who finished the milk?','WHO… finished… the milk?'],['the_toilet_roll','The toilet roll','In a world… where nobody replaced the toilet roll.'],['bread_bread_toast','Bread bread toast','Bread. Bread. Bread. TOAST.']];
 const shortList=[['The Controller Truce',43],['Blanket Tug of War',41],['The Last Pancake',42]];
 const sounds=[[35,"boing","Boing!"],[56,"sad_trombone","Sad trombone"],[58,"bonk","Bonk!"],[97,"ref_whistle","Ref whistle"],[27,"clown_horn","Clown horn"],[10,"drumroll","Drumroll"],[34,"airhorn","Air horn"],[51,"tiny_violin","Tiny violin"],[49,"buzzer","Buzzer"],[50,"slip","Banana slip"],[53,"record_scratch","Record scratch"],[6,"rimshot","Ba dum tss"],[90,"quack","Quack"],[11,"meow","Meow"],[24,"owl","Night owl"],[2,"chicken","Chicken"],[82,"mosquito","Mozzie"],[31,"cuckoo","Cuckoo"],[13,"zap","Zap!"],[1,"ding","Ding!"],[55,"kaboom","Kaboom!"],[21,"laser","Lasers"],[0,"kaching","Ka-ching"],[8,"squeaky_toy","Squeaky toy"],[39,"cough","Ahem!"],[46,"wow","Wow!"],[4,"evil_laugh","Evil laugh"],[38,"gasp","Big gasp"],[59,"crickets","Crickets"],[86,"snore","Snore"],[9,"tada","Ta-da!"],[47,"applause","Applause"],[98,"gong","Gong"],[14,"fireworks","Fireworks"],[44,"kids_yay","Hooray!"],[99,"level_up","Level up"]];
 const colours=[['#ff7767','#ae4132'],['#ffda6d','#b68823'],['#a6d5ff','#618cba'],['#b6dc94','#6b9a4c'],['#ffb3c6','#be6689'],['#bfb6ff','#7569bd']];
@@ -15,30 +21,46 @@ q('.menu').onclick=()=>menu(!q('nav').classList.contains('open'));
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(q('nav').classList.contains('open'))q('.menu').focus();menu(false)}});
 q('.logo').onclick=e=>{e.preventDefault();window.scrollTo({top:0})};q('footer .logo').onclick=q('.logo').onclick;
-let audio, selected=-1;
-function stopFX(){if(audio){audio.pause();audio=null}qa('.pad.playing').forEach(b=>b.classList.remove('playing'))}
-function playFX(i){
- const b=qa('.pad')[i],current=b.classList.contains('playing');
+let audio, selected=null;
+const tabs=[q('#tabMeme'),q('#tabClassic')], panels=[q('#memes'),q('#classics')];
+function stopFX(){if(audio){audio.pause();audio=null}qa('.pad.playing,.meme.playing').forEach(b=>b.classList.remove('playing'))}
+function playFX(b){
+ const current=b.classList.contains('playing');
  stopFX(); if(current)return;
- selected=i; const [id,key,name]=sounds[i];const s=audio=new Audio(file('fx/'+key+'.mp3'));
- s.volume=.75; b.classList.add('playing');q('#soundStatus').textContent='Playing '+name;bounceAt(b);
+ selected=b; const s=audio=new Audio(file('fx/'+b.dataset.fx+'.mp3'));
+ s.volume=.75; b.classList.add('playing');q('#soundStatus').textContent='Playing '+b.dataset.name;bounceAt(b);
  s.onended=()=>{if(s===audio)stopFX()};s.play().catch(()=>{if(s===audio){stopFX();q('#soundStatus').textContent='Sound unavailable'}});
 }
+function soundButton(cls,key,name,i){
+ const b=document.createElement('button');b.className=cls;b.dataset.fx=key;b.dataset.name=name;b.setAttribute('aria-label','Play '+name);
+ b.style.setProperty('--p',choose(colours,i)[0]);b.style.setProperty('--d',choose(colours,i)[1]);b.onclick=()=>playFX(b);return b;
+}
+memes.forEach(([key,name,line],i)=>{const b=soundButton('meme','mm_'+key,name,i);b.innerHTML='<b>'+name+'</b><span>“'+line+'”</span>';q('#memes').append(b)});
+q('#allSounds').innerHTML='<div class="soundGroup"></div>';
 sounds.forEach(([id,key,name],i)=>{
- const b=document.createElement('button');b.className='pad';b.setAttribute('aria-label','Play '+name);b.style.setProperty('--p',choose(colours,i)[0]);b.style.setProperty('--d',choose(colours,i)[1]);
- b.innerHTML='<i><img loading="lazy" alt="" src="'+file('assets/s'+id+'.webp')+'"></i><span>'+name+'</span>';b.onclick=()=>playFX(i);
- if(i===6)q('#allSounds').innerHTML='<div class="soundGroup"></div>';
+ const b=soundButton('pad',key,name,i);
+ b.innerHTML='<i><img loading="lazy" alt="" src="'+file('assets/s'+id+'.webp')+'"></i><span>'+name+'</span>';
  q(i<6?'.pads':'.soundGroup').append(b);
 });
 function expandSounds(show){
  q('#allSounds').hidden=!show;q('.more').setAttribute('aria-expanded',show);q('.more').textContent=show?'Fewer sounds':'More sounds';
- if(!show&&selected>=6)stopFX();
+ if(!show&&selected?.closest('#allSounds'))stopFX();
 }
 q('.more').onclick=()=>expandSounds(q('#allSounds').hidden);
-q('#surprise').onclick=()=>{let n=q('#allSounds').hidden?6:sounds.length;let i=Math.floor(Math.random()*n);if(i===selected)i=(i+1)%n;playFX(i)};
+function pickTab(n,focus){stopFX();tabs.forEach((t,i)=>{t.setAttribute('aria-selected',i===n);t.tabIndex=i===n?0:-1;panels[i].hidden=i!==n});if(focus)tabs[n].focus()}
+tabs.forEach((t,i)=>{t.onclick=()=>pickTab(i);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pickTab(1-i,true)}}});
+q('#surprise').onclick=()=>{const all=qa('.pad,.meme').filter(b=>b.offsetParent&&b!==selected);playFX(all[Math.floor(Math.random()*all.length)])};
+// The game clips: fetched and played only while they are on screen, and never with animations paused.
+const clips=qa('.game video'),onScreen=new Set;
+function runClip(v){
+ if(paused||document.hidden||!onScreen.has(v)){v.pause();return}
+ if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});
+}
+const watch=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?onScreen.add(e.target):onScreen.delete(e.target);runClip(e.target)}),{threshold:.25});
+clips.forEach(v=>watch.observe(v));
 function refreshDemo(){
  q('.demoPair').alt='';
- const [n,p,title]=demos[demo];let im=q('.phone img');im.src=file('assets/v1-'+n+'.webp');im.alt='Oohkay app showing '+title;
+ const [n,p,title]=demos[demo];let im=q('.demo .phone img');im.src=file('assets/'+n+'.webp');im.alt='Oohkay app showing '+title;
  qa('.tools img').forEach(t=>{t.dataset.anim=t.dataset.anim||t.getAttribute('src');const want=paused?t.dataset.still:t.dataset.anim;if(t.getAttribute('src')!==want)t.src=want});
  q('.demoPair').src=file('assets/'+(paused?'pair':'gag')+p+'.webp');
  if(!paused)im.animate([{opacity:.6,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:230});
@@ -46,7 +68,7 @@ function refreshDemo(){
 qa('.steps button').forEach((b,i)=>b.onclick=()=>{
  demo=i;qa('.steps button').forEach(el=>el.setAttribute('aria-expanded',el===b));refreshDemo();bounceAt(b);
 });
-const film=q('#player'), video=q('video'), note=q('#alert');let currentFilm=0;
+const film=q('#player'), video=q('#player video'), note=q('#alert');let currentFilm=0;
 function showFilm(i){
  currentFilm=i;const [name,n]=shortList[i];stopFX();
  video.pause();video.src=file('assets/c'+n+'.mp4');video.poster=file('assets/p'+n+'.jpg');video.setAttribute('aria-label',name+' • music and cartoon sound effects, no dialogue');
@@ -57,7 +79,7 @@ q('#nextFilm').onclick=()=>showFilm((currentFilm+1)%shortList.length);
 film.onclose=()=>{video.pause();video.removeAttribute('src');video.load()};
 qa('.notify').forEach(b=>b.onclick=()=>{stopFX();note.showModal()});
 qa('dialog').forEach(d=>{d.querySelector('.close').onclick=()=>d.close();d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom))d.close()})});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFX();video.pause()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopFX();video.pause()}clips.forEach(runClip)});
 // The brothers occupy two separate depth planes around the live type.
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const pair=qa('.runner').map((el,i)=>{
@@ -123,7 +145,7 @@ function tick(t){
 }
 function settle(x,y){
  const h=ch(),width=innerWidth,margin=h*1.18;
- const clips=qa('header a,header button,.intro p,.soon,.heroActions button,.heroActions a,h1 span,h2,.steps button,.pad,.soundTools,.kicker,.boardTitle p,.reels button,.cinema p,.finish p,.finish button,.base,.hint').map(el=>{
+ const clips=qa('header a,header button,.intro p,.soon,.heroActions button,.heroActions a,h1 span,h2,.steps button,.pad,.meme,.tabs,.soundTools,.kicker,.ticket,.chips li,.aiText h3,.aiText p,.aiText li,.treat h3,.treat p,.cap,.gamesHead p,.gamesNote,.boardTitle p,.reels button,.cinema p,.finish p,.finish button,.base,.hint').map(el=>{
    const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};
  }).filter(r=>r.right>r.left&&r.bottom>0&&r.top<innerHeight);
  let best=Infinity,bx=x,by=innerHeight-10;
@@ -158,7 +180,7 @@ window.addEventListener('scroll',()=>{if(!hot||paused)return;clearTimeout(scroll
 window.addEventListener('resize',()=>{hide();hot=false;prev=null});
 function syncMotion(){
  html.classList.toggle('paused',paused);motion.title=paused?'Resume animations':'Pause animations';motion.setAttribute('aria-label',motion.title);motion.querySelector('use').setAttribute('href',paused?'#play':'#pause');
- if(paused)hide();refreshDemo()
+ if(paused)hide();refreshDemo();clips.forEach(runClip)
 }
 motion.onclick=()=>{paused=!paused;syncMotion()};
 mq.addEventListener('change',e=>{paused=e.matches;syncMotion()});syncMotion();
