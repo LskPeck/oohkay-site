@@ -10,7 +10,7 @@ svg{width:1.25em;height:1.25em;fill:currentColor;flex:none}h1,h2,p{margin:0}h1,h
 header,.actions,nav,.btn,.circle,.heroActions,.soon,.hint,.shuffle,.filmHead,.base,.links,.finish{display:flex;align-items:center}
 header{justify-content:space-between;padding:26px 0;position:relative}
 .logo{display:inline-flex;font-size:clamp(32px,3vw,48px);letter-spacing:-.037em;align-items:center;line-height:1.2}
-.logo span,#sounds h2 span,#alert h2 span{color:var(--red)}
+.logo img{width:1.12em;height:1.12em;border-radius:.25em;margin-right:.26em;flex:none}footer .logo img{box-shadow:0 0 0 1.5px rgba(242,238,230,.28)}.logo span,#sounds h2 span,#alert h2 span{color:var(--red)}
 nav{gap:clamp(20px,3vw,53px);font-size:clamp(16px,1.25vw,19px);font-weight:650;margin-left:5%}
 nav a,.plain,footer a{transition:color .2s}nav a:hover,footer a:hover,.plain:hover{color:#e04a39}
 .actions{gap:15px}.btn,.circle,.shuffle{justify-content:center;font-weight:700;gap:10px;border:var(--line);background:var(--ink);color:var(--cream);border-radius:var(--round);line-height:1;transition:transform .18s var(--pop),box-shadow .18s;white-space:nowrap}

@@ -8,7 +8,7 @@ a{color:inherit}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
 header nav a{font-weight:600;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
 .brand{display:flex;align-items:center;gap:10px;font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.01em;text-decoration:none}
-.logo{border-radius:9px;display:block}
+.logo{border-radius:9px;display:block;box-shadow:0 0 0 1.5px var(--line)}
 .acc{color:var(--acc)}
 .kicker{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:24px 0 12px}
 h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;margin:0}
